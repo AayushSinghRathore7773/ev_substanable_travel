@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoltMove | Electric Vehicles & Smart Transport</title>
+  <style>
+    :root {
+      --bg: #0b1117;
+      --surface: #131c26;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --border: #243242;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: rgba(11, 17, 23, 0.9);
+      backdrop-filter: blur(8px);
+      z-index: 10;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 68px;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #04130d;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+      color: #fff;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 84px 0 64px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 28px;
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      background: transparent;
+    }
+
+    .stats-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.6rem;
+      color: var(--accent);
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .card h3 {
+      margin-bottom: 8px;
+      font-size: 1.15rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .meta {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Quote / Booking Form */
+    form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .form-msg {
+      grid-column: 1 / -1;
+      font-size: 0.9rem;
+      color: var(--accent);
+      min-height: 20px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 52px;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">Volt<span>Move</span></a>
+      <nav class="nav-links">
+        <a href="#fleet">EV Fleet</a>
+        <a href="#services">Transport</a>
+        <a href="#quote">Get Quote</a>
+      </nav>
+      <a href="#quote" class="btn">Book Ride / Fleet</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div>
+        <h1>Zero-Emission EVs &amp; Smart Urban Transport</h1>
+        <p>
+          Rent electric vehicles, schedule city commuter rides, or move cargo with clean electric fleet logistics.
+        </p>
+        <div class="hero-actions">
+          <a href="#quote" class="btn">Request Instant Quote</a>
+          <a href="#fleet" class="btn btn-outline">Explore EVs</a>
+        </div>
+      </div>
+      <div class="stats-card">
+        <div class="stat">
+          <strong>420 km</strong>
+          <span>Average real-world EV range</span>
+        </div>
+        <div class="stat">
+          <strong>35 min</strong>
+          <span>DC fast charging (10% to 80%)</span>
+        </div>
+        <div class="stat">
+          <strong>24/7</strong>
+          <span>Fleet dispatch &amp; roadside support</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="fleet" class="container">
+      <h2 class="section-title">Electric Vehicle Lineup</h2>
+      <p class="section-sub">Clean daily drivers and commercial EVs ready for booking.</p>
+      <div class="grid-3">
+        <article class="card">
+          <h3>City Hatch EV</h3>
+          <p>Compact, nimble, and easy to park in busy urban traffic with low running costs.</p>
+          <div class="meta">310 km range · From ₹1,499/day</div>
+        </article>
+        <article class="card">
+          <h3>Long-Range SUV EV</h3>
+          <p>Spacious cabin, fast charging, and highway comfort for family trips or executive travel.</p>
+          <div class="meta">480 km range · From ₹2,799/day</div>
+        </article>
+        <article class="card">
+          <h3>Electric Cargo Van</h3>
+          <p>High-payload electric van built for last-mile deliveries and business logistics.</p>
+          <div class="meta">240 km range · Custom fleet rates</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="services" class="container">
+      <h2 class="section-title">Transport Solutions</h2>
+      <p class="section-sub">Flexible mobility for individuals and businesses.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Self-Drive EV Rentals</h3>
+          <p>Hourly, daily, or monthly electric car rentals with maintenance included.</p>
+        </div>
+        <div class="card">
+          <h3>Corporate &amp; Airport Transfers</h3>
+          <p>Scheduled electric rides with live driver tracking and transparent fares.</p>
+        </div>
+        <div class="card">
+          <h3>Green Freight &amp; Delivery</h3>
+          <p>Route-planned electric vans for local retail, pharma, and parcel distribution.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quote" class="container">
+      <h2 class="section-title">Quick Booking or Fleet Quote</h2>
+      <p class="section-sub">Enter your trip or fleet details to preview an estimate.</p>
+      <form id="quoteForm">
+        <input type="text" id="pickup" placeholder="Pickup city or address" required />
+        <input type="text" id="dropoff" placeholder="Drop-off or destination" required />
+        <select id="vehicleType">
+          <option value="City Hatch EV">City Hatch EV</option>
+          <option value="Long-Range SUV EV">Long-Range SUV EV</option>
+          <option value="Electric Cargo Van">Electric Cargo Van</option>
+        </select>
+        <button type="submit" class="btn">Calculate Estimate</button>
+        <div class="form-msg" id="formMsg"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© 2026 VoltMove Electric Mobility &amp; Transport. All rights reserved.</div>
+  </footer>
+
+  <script>
+    const form = document.getElementById("quoteForm");
+    const msg = document.getElementById("formMsg");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const pickup = document.getElementById("pickup").value.trim();
+      const dropoff = document.getElementById("dropoff").value.trim();
+      const vehicle = document.getElementById("vehicleType").value;
+      msg.textContent = `Estimate ready for ${vehicle} (${pickup} → ${dropoff}). Connect a backend API or map service to enable live pricing and booking.`;
+    });
+  </script>
+</body>
+</html>
